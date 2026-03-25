@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>System Scan</title>
+
+<style>
+body{
+background:black;
+color:#00ff00;
+font-family:monospace;
+text-align:center;
+padding-top:80px;
+overflow:hidden;
+}
+
+#container{
+width:70%;
+border:2px solid #00ff00;
+margin:auto;
+}
+
+#bar{
+width:0%;
+height:25px;
+background:#00ff00;
+}
+
+#clown{
+display:none;
+width:350px;
+margin-top:30px;
+}
+
+#finalText{
+display:none;
+font-size:28px;
+color:white;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="title">ESCANEANDO DISPOSITIVO...</h1>
+<p id="status">Inicializando sistema...</p>
+
+<div id="container">
+<div id="bar"></div>
+</div>
+
+<img id="clown" src="https://i.imgur.com/Z6X9K0P.png">
+
+<div id="finalText">
+SEUS DADOS SAO MEUS,<br>
+SOBRA NADA PRO BETA 🤡
+</div>
+
+<script>
+let progress = 0;
+let bar = document.getElementById("bar");
+let statusText = document.getElementById("status");
+
+let messages = [
+"Acessando arquivos...",
+"Quebrando criptografia...",
+"Copiando memes secretos...",
+"Transferindo dados...",
+"Finalizando..."
+];
+
+let i = 0;
+
+let loading = setInterval(() => {
+progress += 2;
+bar.style.width = progress + "%";
+
+if(progress % 20 === 0 && i < messages.length){
+statusText.innerText = messages[i];
+i++;
+}
+
+if(progress >= 100){
+clearInterval(loading);
+
+document.getElementById("title").style.display="none";
+statusText.style.display="none";
+document.getElementById("container").style.display="none";
+
+document.getElementById("clown").style.display="block";
+document.getElementById("finalText").style.display="block";
+}
+},100);
+</script>
+
+</body>
+</html>
